@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+.vscode/
+
+# Local binaries & weights (DO NOT COMMIT)
+models/
+engine/stockfish*
+reports/*.pdf
+
+# OS
+.DS_Store
