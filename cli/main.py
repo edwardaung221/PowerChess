@@ -1,8 +1,9 @@
-import typer
-from agent.llm import LocalLLM
-from engine.stockfish_wrapper import StockfishWrapper
+import typer # Typer is a library for building command line (CLI) applications.
+from agent.llm import LocalLLM  # Custom class that loads and runs the local LLM (language model).
+from engine.stockfish_wrapper import StockfishWrapper # Custom wrapper to interact with Stockfish chess engine.
 
-app = typer.Typer(help="Power Chess CLI")
+# Create a CLI app using Typer
+app = typer.Typer(help="Power Chess CLI") #"help=" sets the help message when you run `python -m cli.main --help`.
 
 @app.command()
 def main(
@@ -27,7 +28,18 @@ def main(
             continue
 
         print(f"You played {move}.")
-        print(llm.generate("stub prompt"))
+
+        from agent.personas import get_persona_prompt
+
+        ...
+
+        # Inside the while True loop
+        persona_prompt = get_persona_prompt(persona)
+        comment = llm.generate(
+            f"Persona={persona}. {persona_prompt} "
+            f"Advise on the move '{move}' in one ruthless sentence. Start with 'Law '."
+        )
+        print(comment)
 
         reply = stockfish.best_move()
         print(f"Engine replies: {reply}")
